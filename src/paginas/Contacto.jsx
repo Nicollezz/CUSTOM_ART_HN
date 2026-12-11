@@ -1,7 +1,55 @@
 import { Link } from "react-router-dom";
 import { MessageCircle, Phone, Mail, ShoppingCart } from "lucide-react";
+import { useState } from "react";
 
 export function Contacto() {
+  const [nombre, setNombre] = useState("");
+  const [correo, setCorreo] = useState("");
+  const [mensaje, setMensaje] = useState("");
+
+  const [errores, setErrores] = useState({});
+
+  const enviarCorreo = () => {
+    const nuevosErrores = {};
+
+    if (!nombre.trim()) {
+      nuevosErrores.nombre = "Ingresa tu nombre.";
+    }
+
+    if (!correo.trim()) {
+      nuevosErrores.correo = "Ingresa tu correo electrónico.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+      nuevosErrores.correo = "Ingresa un correo válido.";
+    }
+
+    if (!mensaje.trim()) {
+      nuevosErrores.mensaje = "Escribe tu consulta.";
+    }
+
+    setErrores(nuevosErrores);
+
+    if (Object.keys(nuevosErrores).length > 0) {
+      return;
+    }
+
+    const asunto = "Consulta desde la página web Custom Art HN";
+
+    const cuerpo = `
+Nombre: ${nombre}
+
+Correo: ${correo}
+
+Mensaje:
+${mensaje}
+  `;
+
+    window.location.href = `mailto:customarthn@gmail.com?
+    subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    setNombre("");
+    setCorreo("");
+    setMensaje("");
+    setErrores({});
+  };
   return (
     <section className="min-h-screen bg-fondo-calido py-10 px-6">
       <div className=" max-w-5xl mx-auto">
@@ -57,6 +105,7 @@ export function Contacto() {
             </a>
           </div>
         </div>
+
         <div className="bg-fondo-calido rounded-[36px] p-8 md:p-10 text-center shadow-[0_12px_30px_rgba(31,41,55,0.08)]">
           <ShoppingCart className="w-14 h-14 mx-auto text-canyon mb-4" />
 
@@ -75,6 +124,56 @@ export function Contacto() {
           >
             VER MI COTIZACION
           </Link>
+        </div>
+        <div className="mt-10 bg-buttercream rounded-[36px] p-8 md:p-10 shadow-[0_12px_30px_rgba(31,41,55,0.08)]">
+          <h2 className="text-2xl font-bold text-canyon text-center mb-2">
+            Envíanos una consulta
+          </h2>
+
+          <p className="text-[#7C782E] text-center mb-8">
+            Cuéntanos qué producto deseas personalizar y nos pondremos en
+            contacto contigo.
+          </p>
+
+          <div className="grid gap-4">
+            <input
+              type="text"
+              placeholder="Nombre"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              className="bg-fondo-calido rounded-2xl px-4 py-3 outline-none border-2 border-transparent focus:border-canyon"
+            />
+            {errores.nombre && (
+              <p className="text-red-500 text-sm">{errores.nombre}</p>
+            )}
+            <input
+              type="email"
+              placeholder="Correo electrónico"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
+              className="bg-fondo-calido rounded-2xl px-4 py-3 outline-none border-2 border-transparent focus:border-canyon"
+            />
+            {errores.correo && (
+              <p className="text-red-500 text-sm">{errores.correo}</p>
+            )}
+            <textarea
+              rows={5}
+              placeholder="Escribe tu consulta..."
+              value={mensaje}
+              onChange={(e) => setMensaje(e.target.value)}
+              className="bg-fondo-calido rounded-2xl px-4 py-3 outline-none resize-none border-2 border-transparent focus:border-canyon"
+            />
+            {errores.mensaje && (
+              <p className="text-red-500 text-sm">{errores.mensaje}</p>
+            )}
+            <button
+              type="button"
+              onClick={enviarCorreo}
+              className="bg-canyon text-fondo-calido font-bold tracking-wider px-8 py-3 rounded-full hover:opacity-90 transition cursor-pointer"
+            >
+              ENVIAR CONSULTA
+            </button>
+          </div>
         </div>
       </div>
     </section>
