@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canyon: #DF6D41;
+  --color-buttercream: #F7D89A;
+  --color-morning-sky: #8DA6CC;
+  --color-olive-grove: #AAA648;
+  --color-fondo-calido: #FAF9F6;
+  --color-carbon: #1F2937;
+}
+
+body {
+  margin: 0;
+  background-color: #FAF9F6;
+  color: #1F2937;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
