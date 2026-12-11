@@ -21,8 +21,7 @@ const PRODUCTOS_CATALOGO = [
     badgeClass:
       "bg-[#8DA6CC]/70 text-[#FAF9F6] backdrop-blur-sm border border-[#FAF9F6]/45",
     botonClass: "bg-[#DF6D41] text-[#FAF9F6]",
-    imagen:
-      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
+    imagen: "/imagenes/PHOTO-2026-12-10-08-48-48.jpg",
   },
   {
     id: 2,
@@ -33,8 +32,7 @@ const PRODUCTOS_CATALOGO = [
     badgeClass:
       "bg-[#DF6D41]/70 text-[#FAF9F6] backdrop-blur-sm border border-[#FAF9F6]/45",
     botonClass: "bg-[#DF6D41] text-[#FAF9F6]",
-    imagen:
-      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
+    imagen: "/imagenes/PHOTO-2026-12-10-08-49-49.jpg",
   },
   {
     id: 3,
@@ -45,8 +43,7 @@ const PRODUCTOS_CATALOGO = [
     badgeClass:
       "bg-[#8DA6CC]/70 text-[#FAF9F6] backdrop-blur-sm border border-[#FAF9F6]/45",
     botonClass: "bg-[#DF6D41] text-[#FAF9F6]",
-    imagen:
-      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80",
+    imagen: "/imagenes/PHOTO-2026-12-10-08-46-56.jpg",
   },
   {
     id: 4,
@@ -57,8 +54,7 @@ const PRODUCTOS_CATALOGO = [
     badgeClass:
       "bg-[#AAA648]/70 text-[#FAF9F6] backdrop-blur-sm border border-[#FAF9F6]/45",
     botonClass: "bg-[#DF6D41] text-[#FAF9F6]",
-    imagen:
-      "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80",
+    imagen: "/imagenes/PHOTO-2026-12-10-08-49-50_1.jpg",
   },
   {
     id: 5,
@@ -69,9 +65,8 @@ const PRODUCTOS_CATALOGO = [
     badgeClass:
       "bg-[#DF6D41]/70 text-[#FAF9F6] backdrop-blur-sm border border-[#FAF9F6]/45",
     botonClass: "bg-[#DF6D41] text-[#FAF9F6]",
-    imagen:
-      "https://tse4.mm.bing.net/th/id/OIP.8tpsbStacAhHNQvIx2k71wAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
-  },
+    imagen: "/imagenes/PHOTO-2026-12-10-08-46-59.jpg"
+  },      
   {
     id: 6,
     slug: "esfera-temporada",
@@ -81,8 +76,8 @@ const PRODUCTOS_CATALOGO = [
     badgeClass:
       "bg-[#DF6D41]/70 text-[#FAF9F6] backdrop-blur-sm border border-[#FAF9F6]/45",
     botonClass: "bg-[#DF6D41] text-[#FAF9F6]",
-    imagen:
-      "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=600&q=80",
+    imagen: "/imagenes/PHOTO-2026-12-10-08-46-55.jpg"
+
   },
   {
     id: 7,
@@ -93,9 +88,8 @@ const PRODUCTOS_CATALOGO = [
     badgeClass:
       "bg-[#DF6D41]/70 text-[#FAF9F6] backdrop-blur-sm border border-[#FAF9F6]/45",
     botonClass: "bg-[#DF6D41] text-[#FAF9F6]",
-    imagen:
-      "https://conseki.cl/wp-content/uploads/2022/01/llavero-acrilico-laser-2.jpg",
-  },
+    imagen: "/imagenes/PHOTO-2026-12-10-08-47-03.jpg"
+     },
 ];
 
 export function Catalogo({ onAgregarCotizacion }) {

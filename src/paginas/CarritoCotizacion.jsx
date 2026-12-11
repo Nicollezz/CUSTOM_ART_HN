@@ -21,9 +21,12 @@ export function CarritoCotizacion() {
       .map((item, idx) => {
         const tallaTexto =
           item.talla && item.talla !== "Única" ? ` · Talla: ${item.talla}` : "";
-        return `${idx + 1}. *${item.producto.nombre}* (${item.cantidad} ${
-          item.cantidad === 1 ? "unidad" : "unidades"
-        }) - Técnica: ${item.tecnica}${tallaTexto}`;
+        const detalles =
+          item.producto?.categoria === "Personalizados"
+            ? `\n   Color: ${item.color?.nombre || "No especificado"}\n   ${item.notaOArchivo || ""}`
+            : "";
+        return `${idx + 1}. *${item.producto.nombre}* (${item.cantidad} ${item.cantidad === 1 ? "unidad" : "unidades"
+          }) - Técnica: ${item.tecnica}${tallaTexto}${detalles}`;
       })
       .join("\n");
 
@@ -127,6 +130,18 @@ export function CarritoCotizacion() {
                       <p className="text-xs text-[#7C782E] font-medium mt-0.5">
                         Técnica: <span className="font-bold">{item.tecnica}</span>
                       </p>
+                      {item.producto?.categoria === "Personalizados" && (
+                        <div className="mt-2 space-y-1">
+                          <p className="text-xs text-[#7C782E]">
+                            <strong>Color o diseño:</strong>{" "}
+                            {item.color?.nombre || "No especificado"}
+                          </p>
+
+                          <p className="text-xs text-[#7C782E]">
+                            <strong>Detalles:</strong> {item.notaOArchivo}
+                          </p>
+                        </div>
+                      )}
 
                       {/* Selector interactivo de tallas para camisas/ropa */}
                       {llevaTalla && (
@@ -141,11 +156,10 @@ export function CarritoCotizacion() {
                                 key={talla}
                                 type="button"
                                 onClick={() => actualizarTalla?.(item.idUnico, talla)}
-                                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full transition cursor-pointer ${
-                                  seleccionada
-                                    ? "bg-[#DF6D41] text-[#FAF9F6] shadow-xs"
-                                    : "bg-[#FAF9F6]/80 text-[#DF6D41] hover:bg-[#FAF9F6]"
-                                }`}
+                                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full transition cursor-pointer ${seleccionada
+                                  ? "bg-[#DF6D41] text-[#FAF9F6] shadow-xs"
+                                  : "bg-[#FAF9F6]/80 text-[#DF6D41] hover:bg-[#FAF9F6]"
+                                  }`}
                               >
                                 {talla}
                               </button>

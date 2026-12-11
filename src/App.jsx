@@ -6,6 +6,8 @@ import { Inicio } from './paginas/Inicio';
 import { Catalogo } from './paginas/Catalogo';
 import { CarritoCotizacion } from './paginas/CarritoCotizacion';
 import { Contacto } from './paginas/Contacto';
+import { Personalizados } from './paginas/Personalizados';
+
 
 
 function VistaEnConstruccion({ titulo }) {
@@ -48,6 +50,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Inicio />} />
               <Route path="/catalogo" element={<CatalogoConectado />} />
+              <Route path="/personalizados" element={<Personalizados />} />
               <Route
                 path="/personalizados"
                 element={<VistaEnConstruccion titulo="Área de Personalizados" />}
