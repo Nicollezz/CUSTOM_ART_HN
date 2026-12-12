@@ -6,6 +6,7 @@ import { Inicio } from './paginas/Inicio';
 import { Catalogo } from './paginas/Catalogo';
 import { CarritoCotizacion } from './paginas/CarritoCotizacion';
 import { Contacto } from './paginas/Contacto';
+import { DetalleProducto } from './paginas/DetalleProducto';
 import { Personalizados } from './paginas/Personalizados';
 
 
@@ -57,7 +58,7 @@ export default function App() {
               />
               <Route
                 path="/producto/:slug"
-                element={<VistaEnConstruccion titulo="Detalle del Producto" />}
+                element={<DetalleProducto />}
               />
               <Route path="/cotizacion" element={<CarritoCotizacion />} />
               <Route path="/carrito" element={<CarritoCotizacion />} />
