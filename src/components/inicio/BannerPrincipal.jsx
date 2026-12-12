@@ -1,91 +1,99 @@
 import { Link } from "react-router-dom";
 
+const ESTILO_FONDO_BANNER = {
+  "--s": "100px",
+  "--c1": "rgba(247, 216, 154, 0.30)", 
+  "--c2": "rgba(170, 166, 72, 0.14)", 
+  "--_g":
+    "var(--c2) 6% 14%, var(--c1) 16% 24%, var(--c2) 26% 34%, var(--c1) 36% 44%, var(--c2) 46% 54%, var(--c1) 56% 64%, var(--c2) 66% 74%, var(--c1) 76% 84%, var(--c2) 86% 94%",
+  backgroundColor: "#FAF9F6",
+  backgroundImage: [
+    "radial-gradient(100% 100% at 100% 0, var(--c1) 4%, var(--_g), rgba(223, 109, 65, 0.08) 96%, transparent)",
+    "radial-gradient(100% 100% at 0 100%, transparent, rgba(223, 109, 65, 0.08) 4%, var(--_g), var(--c1) 96%)",
+  ].join(", "),
+  backgroundSize: "var(--s) var(--s)",
+};
+
 export function BannerPrincipal() {
-  const tarjetasTecnicas = [
+  const fotosIzquierda = [
     {
-      titulo: "SUBLIMADO",
-      tecnica: "sublimado",
-      imagen:
-        "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80",
-      fondo: "bg-[#8DA6CC]", // Morning Sky
+      src: "/imagenes/botella_messi.jpeg",
+      alt: "Botella personalizada",
+      clase: "h-48 sm:h-56 lg:h-60 -rotate-3 translate-y-2",
     },
     {
-      titulo: "LÁSER",
-      tecnica: "laser",
-      imagen:
-        "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
-      fondo: "bg-[#F7D89A]", // Buttercream
+      src: "/imagenes/camisa_formal_guacamaya.jpeg",
+      alt: "Camisa personalizada guacamaya",
+      clase: "h-52 sm:h-60 lg:h-68 rotate-2 -translate-y-2",
+    },
+  ];
+
+  const fotosDerecha = [
+    {
+      src: "/imagenes/libreta%20snoopy.jpeg",
+      alt: "Libreta personalizada",
+      clase: "h-48 sm:h-56 lg:h-60 rotate-3 -translate-y-2",
     },
     {
-      titulo: "BORDADO",
-      tecnica: "bordado",
-      imagen:
-        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
-      fondo: "bg-[#AAA648]", // Olive Grove
+      src: "/imagenes/llaver_batman.jpeg",
+      alt: "Llavero personalizado",
+      clase: "h-52 sm:h-60 lg:h-68 -rotate-2 translate-y-2",
     },
   ];
 
   return (
-    <section className="relative bg-[#FAF9F6] pt-6 pb-8 px-6">
-      <div className="relative z-10 max-w-5xl mx-auto">
-        {/* Banner principal */}
-        <div className="relative bg-[#F7D89A] rounded-[36px] px-8 py-14 md:py-20 shadow-[0_14px_35px_rgba(31,41,55,0.10)] flex flex-col items-center justify-center text-center overflow-visible">
-         
-          <img
-            src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80"
-            alt="Libreta personalizada"
-            className="hidden md:block w-36 lg:w-44 h-36 lg:h-44 object-cover rounded-[24px] absolute -left-5 top-6 -rotate-6 shadow-md border-4 border-[#FAF9F6] pointer-events-none"
-          />
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#DF6D41] mb-8">
-            DISEÑA TU ESTILO
-          </h1>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/catalogo"
-              className="bg-[#DF6D41] text-[#FAF9F6] font-semibold text-sm tracking-wider px-10 py-3.5 rounded-full shadow-md hover:opacity-90 transition"
-            >
-              EXPLORA
-            </Link>
-            <Link
-              to="/personalizados"
-              className="bg-[#FAF9F6] text-[#DF6D41] font-semibold text-sm tracking-wider px-10 py-3.5 rounded-full shadow-md hover:bg-white transition"
-            >
-              PERSONALIZA
-            </Link>
-          </div>
-
-         
-          <img
-            src="https://images.unsplash.com/photo-1589365278144-c9e705f843ba?auto=format&fit=crop&w=400&q=80"
-            alt="Termo grabado láser"
-            className="hidden md:block w-32 lg:w-40 h-32 lg:h-40 object-cover rounded-[24px] absolute -right-4 -bottom-5 rotate-6 shadow-md border-4 border-[#FAF9F6] pointer-events-none"
-          />
-        </div>
-
-        
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 mt-8">
-          {tarjetasTecnicas.map((item) => (
-            <Link
-              key={item.tecnica}
-              to={`/personalizados?tecnica=${item.tecnica}`}
-              className={`group relative ${item.fondo} aspect-square rounded-[32px] p-5 shadow-[0_12px_28px_rgba(31,41,55,0.08)] flex items-center justify-center overflow-hidden transition-transform duration-200 hover:-translate-y-1`}
+    <section
+      style={ESTILO_FONDO_BANNER}
+      className="relative w-full min-h-[76vh] lg:min-h-[82vh] -mt-24 pt-28 sm:pt-32 pb-20 sm:pb-24 px-6 sm:px-10 flex items-center overflow-hidden"
+    >
+      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+       
+        <div className="order-2 lg:order-1 lg:col-span-3 grid grid-cols-2 gap-3.5 items-center py-2">
+          {fotosIzquierda.map((foto, index) => (
+            <div
+              key={index}
+              className={`${foto.clase} w-full bg-white p-1.5 rounded-[22px] shadow-[0_12px_26px_rgba(31,41,55,0.10)] border border-[#F7D89A] overflow-hidden transition-all duration-200 hover:rotate-0 hover:translate-y-0 hover:scale-[1.03]`}
             >
               <img
-                src={item.imagen}
-                alt={item.titulo}
-                className="w-full h-full object-cover rounded-[22px] transition-all duration-300 group-hover:scale-105 group-hover:opacity-25"
+                src={foto.src}
+                alt={foto.alt}
+                className="w-full h-full object-cover rounded-[16px]"
               />
-              <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
-                <span className="text-[#FAF9F6] font-extrabold text-xl tracking-wider">
-                  {item.titulo}
-                </span>
-                <span className="text-[#F7D89A] text-xs font-medium mt-1">
-                  Toca para personalizar →
-                </span>
-              </div>
-            </Link>
+            </div>
+          ))}
+        </div>
+
+        <div className="order-1 lg:order-2 lg:col-span-6 text-center flex flex-col items-center justify-center px-2">
+          <h1 className="font-['Trebuchet_MS',sans-serif] text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#DF6D41] leading-[1.05] mb-4">
+            CUSTOM ART HN
+          </h1>
+
+          <p className="font-['Trebuchet_MS',sans-serif] text-sm sm:text-base text-[#1F2937]/85 max-w-md mx-auto leading-relaxed mb-7">
+            Desde Tegucigalpa, nos dedicamos a crear piezas personalizadas mediante
+            sublimado, bordado y grabado láser para regalos, marcas y ocasiones
+            especiales.
+          </p>
+
+          <Link
+            to="/catalogo"
+            className="font-['Trebuchet_MS',sans-serif] bg-[#DF6D41] text-[#FAF9F6] font-bold text-xs sm:text-sm tracking-[0.14em] uppercase px-10 py-3.5 rounded-full shadow-[0_10px_24px_rgba(223,109,65,0.25)] hover:opacity-90 transition"
+          >
+            EXPLORA
+          </Link>
+        </div>
+
+        <div className="order-3 lg:col-span-3 grid grid-cols-2 gap-3.5 items-center py-2">
+          {fotosDerecha.map((foto, index) => (
+            <div
+              key={index}
+              className={`${foto.clase} w-full bg-white p-1.5 rounded-[22px] shadow-[0_12px_26px_rgba(31,41,55,0.10)] border border-[#F7D89A] overflow-hidden transition-all duration-200 hover:rotate-0 hover:translate-y-0 hover:scale-[1.03]`}
+            >
+              <img
+                src={foto.src}
+                alt={foto.alt}
+                className="w-full h-full object-cover rounded-[16px]"
+              />
+            </div>
           ))}
         </div>
       </div>

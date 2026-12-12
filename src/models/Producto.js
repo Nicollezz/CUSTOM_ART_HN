@@ -3,9 +3,9 @@ export function crearProducto({
   slug,
   nombre,
   imagenes = [],
-  seccion = 'catalogo', // 'catalogo' | 'temporada' | 'personalizado'
-  tecnicasPermitidas = [], // ['sublimado', 'bordado', 'laser']
-  colores = [], // [{ nombre: 'Blanco', hex: '#FFFFFF', aptoSublimado: true }]
+  seccion = 'catalogo', 
+  tecnicasPermitidas = [], 
+  colores = [], 
   tallas = ['S', 'M', 'L', 'XL'],
   especificaciones = {},
 }) {

@@ -1,18 +1,27 @@
 @import "tailwindcss";
 
-@theme {
-  --color-canyon: #DF6D41;
-  --color-buttercream: #F7D89A;
-  --color-morning-sky: #8DA6CC;
-  --color-olive-grove: #AAA648;
-  --color-fondo-calido: #FAF9F6;
-  --color-carbon: #1F2937;
-}
-
+html,
 body {
   margin: 0;
+  padding: 0;
+  min-height: 100%;
   background-color: #FAF9F6;
   color: #1F2937;
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+.fondo-anillos-catalogo {
+  --s: 150px;
+  --c1: rgba(247, 216, 154, 0.28);
+  --c2: rgba(170, 166, 72, 0.14);
+  --_g: var(--c1) 6.1%, var(--c2) 6.4% 18.6%, var(--c1) 18.9% 31.1%,
+        var(--c2) 31.4% 43.6%, var(--c1) 43.9% 56.1%, var(--c2) 56.4% 68.6%, transparent 68.9%;
+  background-color: #FAF9F6;
+  background-image:
+    radial-gradient(var(--s) at 100% 0, var(--_g)),
+    radial-gradient(var(--s) at 0 0, var(--_g)),
+    radial-gradient(var(--s) at 0 100%, var(--_g)),
+    radial-gradient(var(--s) at 100% 100%, var(--_g));
+  background-size: var(--s) var(--s);
 }

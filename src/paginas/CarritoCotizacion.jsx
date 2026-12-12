@@ -1,8 +1,71 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Trash2, ShoppingBag, ArrowLeft, MessageCircle } from "lucide-react";
 import { useCotizacion } from "../contexto/CotizacionContext";
 
+const FONDO_CARRITO_BONITO = {
+  backgroundColor: "#FAF9F6",
+  backgroundImage: `
+    radial-gradient(circle at 12% 14%, rgba(247, 216, 154, 0.45) 0px, rgba(247, 216, 154, 0.45) 120px, transparent 121px),
+    radial-gradient(circle at 88% 22%, rgba(170, 166, 72, 0.18) 0px, rgba(170, 166, 72, 0.18) 140px, transparent 141px),
+    radial-gradient(circle at 84% 84%, rgba(141, 166, 204, 0.20) 0px, rgba(141, 166, 204, 0.20) 150px, transparent 151px),
+    linear-gradient(to right, rgba(124, 120, 46, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 120, 46, 0.07) 1px, transparent 1px)
+  `,
+  backgroundSize: "100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px",
+};
+
 const TALLAS_CAMISA = ["XS", "S", "M", "L", "XL", "XXL"];
+const IMAGEN_RESPALDO_DEFAULT = "/imagenes/botella_messi.jpeg";
+
+function obtenerRespaldoPorNombre(nombre = "") {
+  const texto = nombre.toLowerCase();
+  if (texto.includes("termo") || texto.includes("botella")) {
+    return "/imagenes/botella_messi.jpeg";
+  }
+  if (texto.includes("taza") || texto.includes("vaso")) {
+    return "/imagenes/PHOTO-2026-12-10-08-46-56.jpg";
+  }
+  if (texto.includes("libreta")) {
+    return "/imagenes/libreta snoopy.jpeg";
+  }
+  if (texto.includes("llavero")) {
+    return "/imagenes/llaver_batman.jpeg";
+  }
+  if (
+    texto.includes("camisa") ||
+    texto.includes("camiseta") ||
+    texto.includes("sudadera") ||
+    texto.includes("mameluco")
+  ) {
+    return "/imagenes/camisa_formal_guacamaya.jpeg";
+  }
+  return IMAGEN_RESPALDO_DEFAULT;
+}
+
+function MiniaturaProducto({ srcSubida, nombre }) {
+  const respaldo = obtenerRespaldoPorNombre(nombre);
+  const [srcActual, setSrcActual] = useState(srcSubida || respaldo);
+
+  useEffect(() => {
+    setSrcActual(srcSubida || respaldo);
+  }, [srcSubida, respaldo]);
+
+  return (
+    <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-[#FAF9F6] rounded-[18px] overflow-hidden border border-[#F7D89A]/60 flex items-center justify-center">
+      <img
+        src={srcActual}
+        alt={nombre}
+        onError={() => {
+          if (srcActual !== respaldo) {
+            setSrcActual(respaldo);
+          }
+        }}
+        className="w-full h-full object-cover"
+      />
+    </div>
+  );
+}
 
 export function CarritoCotizacion() {
   const {
@@ -25,8 +88,9 @@ export function CarritoCotizacion() {
           item.producto?.categoria === "Personalizados"
             ? `\n   Color: ${item.color?.nombre || "No especificado"}\n   ${item.notaOArchivo || ""}`
             : "";
-        return `${idx + 1}. *${item.producto.nombre}* (${item.cantidad} ${item.cantidad === 1 ? "unidad" : "unidades"
-          }) - Técnica: ${item.tecnica}${tallaTexto}${detalles}`;
+        return `${idx + 1}. *${item.producto.nombre}* (${item.cantidad} ${
+          item.cantidad === 1 ? "unidad" : "unidades"
+        }) - Técnica: ${item.tecnica}${tallaTexto}${detalles}`;
       })
       .join("\n");
 
@@ -36,8 +100,21 @@ export function CarritoCotizacion() {
   };
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] py-10 px-6">
-      <div className="max-w-3xl mx-auto">
+    <section
+      style={FONDO_CARRITO_BONITO}
+      className="relative min-h-screen py-10 px-6 overflow-hidden"
+    >
+      
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 -left-10 w-40 h-40 rounded-[36px] rotate-12 bg-[#F7D89A]/50 border border-[#DF6D41]/15"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-16 right-[7%] w-28 h-28 rounded-full bg-[#AAA648]/20 border border-[#AAA648]/30"
+      />
+
+      <div className="relative z-10 max-w-3xl mx-auto">
         {/* Encabezado */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
@@ -85,12 +162,14 @@ export function CarritoCotizacion() {
           </div>
         ) : (
           <div className="flex flex-col gap-6">
-            {/* Lista de productos añadidos */}
+            
             <div className="flex flex-col gap-4">
               {items.map((item) => {
                 const imagenItem =
                   item.producto?.imagenes?.[0] ||
                   item.producto?.imagen ||
+                  item.imagen ||
+                  item.vistaPrevia ||
                   "";
 
                 const llevaTalla =
@@ -102,14 +181,11 @@ export function CarritoCotizacion() {
                     key={item.idUnico}
                     className="bg-[#F7D89A] rounded-[26px] p-4 shadow-[0_8px_20px_rgba(31,41,55,0.06)] flex items-center gap-4"
                   >
-                    {/* Miniatura */}
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-[#FAF9F6] rounded-[18px] overflow-hidden">
-                      <img
-                        src={imagenItem}
-                        alt={item.producto.nombre}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                    
+                    <MiniaturaProducto
+                      srcSubida={imagenItem}
+                      nombre={item.producto.nombre}
+                    />
 
                     {/* Info del producto */}
                     <div className="flex-1 min-w-0">
@@ -130,20 +206,20 @@ export function CarritoCotizacion() {
                       <p className="text-xs text-[#7C782E] font-medium mt-0.5">
                         Técnica: <span className="font-bold">{item.tecnica}</span>
                       </p>
+
                       {item.producto?.categoria === "Personalizados" && (
                         <div className="mt-2 space-y-1">
                           <p className="text-xs text-[#7C782E]">
                             <strong>Color o diseño:</strong>{" "}
                             {item.color?.nombre || "No especificado"}
                           </p>
-
                           <p className="text-xs text-[#7C782E]">
                             <strong>Detalles:</strong> {item.notaOArchivo}
                           </p>
                         </div>
                       )}
 
-                      {/* Selector interactivo de tallas para camisas/ropa */}
+                     
                       {llevaTalla && (
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
                           <span className="text-[11px] font-bold text-[#7C782E] mr-1">
@@ -156,10 +232,11 @@ export function CarritoCotizacion() {
                                 key={talla}
                                 type="button"
                                 onClick={() => actualizarTalla?.(item.idUnico, talla)}
-                                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full transition cursor-pointer ${seleccionada
-                                  ? "bg-[#DF6D41] text-[#FAF9F6] shadow-xs"
-                                  : "bg-[#FAF9F6]/80 text-[#DF6D41] hover:bg-[#FAF9F6]"
-                                  }`}
+                                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full transition cursor-pointer ${
+                                  seleccionada
+                                    ? "bg-[#DF6D41] text-[#FAF9F6] shadow-xs"
+                                    : "bg-[#FAF9F6]/80 text-[#DF6D41] hover:bg-[#FAF9F6]"
+                                }`}
                               >
                                 {talla}
                               </button>
@@ -168,7 +245,7 @@ export function CarritoCotizacion() {
                         </div>
                       )}
 
-                      {/* Selector de cantidad (- 1 +) */}
+                      
                       <div className="mt-3 flex items-center justify-between">
                         <div className="inline-flex items-center bg-[#FAF9F6] rounded-full px-3 py-1 gap-4 shadow-sm">
                           <button

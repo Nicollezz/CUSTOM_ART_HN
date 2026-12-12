@@ -14,7 +14,11 @@ export function CotizacionProvider({ children }) {
   });
 
   useEffect(() => {
-    localStorage.setItem('custom_art_cotizacion', JSON.stringify(items));
+    try {
+      localStorage.setItem('custom_art_cotizacion', JSON.stringify(items));
+    } catch {
+  
+    }
   }, [items]);
 
   const agregarProducto = (datos) => {

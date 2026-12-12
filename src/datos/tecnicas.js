@@ -5,7 +5,7 @@ export const TECNICAS = [
     tituloCorto: 'Sublimado',
     descripcion: 'Estampado full color de alta definición sobre prendas claras, tazas y artículos promocionales.',
     imagenDestacada: '/imagenes/taza-gtt.png',
-    colorFondo: 'bg-morning', // #8DA6CC
+    colorFondo: 'bg-morning', 
   },
   {
     id: 'bordado',
@@ -13,7 +13,7 @@ export const TECNICAS = [
     tituloCorto: 'Bordado',
     descripcion: 'Acabado en hilo con relieve y alta durabilidad para camisas, uniformes y gorras.',
     imagenDestacada: '/imagenes/camisa-blanca.png',
-    colorFondo: 'bg-olive', // #AAA648
+    colorFondo: 'bg-olive', 
   },
   {
     id: 'laser',
@@ -21,7 +21,7 @@ export const TECNICAS = [
     tituloCorto: 'Grabado Láser',
     descripcion: 'Grabado permanente de alta precisión sobre termos térmicos, madera y acero.',
     imagenDestacada: '/imagenes/termo-morado.png',
-    colorFondo: 'bg-buttercream', // #F7D89A
+    colorFondo: 'bg-buttercream', 
   },
 ];
 
