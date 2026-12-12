@@ -7,6 +7,7 @@ import { Catalogo } from './paginas/Catalogo';
 import { DetalleProducto } from './paginas/DetalleProducto';
 import { CarritoCotizacion } from './paginas/CarritoCotizacion';
 import { Contacto } from './paginas/Contacto';
+import { DetalleProducto } from './paginas/DetalleProducto';
 import { Personalizados } from './paginas/Personalizados';
 
 const FONDOS_MODULOS = {
@@ -99,7 +100,35 @@ export default function App() {
   return (
     <CotizacionProvider>
       <BrowserRouter>
+<<<<<<< HEAD
         <LayoutPrincipal />
+=======
+        <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1F2937]">
+          <BarraNavegacion />
+
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<Inicio />} />
+              <Route path="/catalogo" element={<CatalogoConectado />} />
+              <Route path="/personalizados" element={<Personalizados />} />
+              <Route
+                path="/personalizados"
+                element={<VistaEnConstruccion titulo="Área de Personalizados" />}
+              />
+              <Route
+                path="/producto/:slug"
+                element={<DetalleProducto />}
+              />
+              <Route path="/cotizacion" element={<CarritoCotizacion />} />
+              <Route path="/carrito" element={<CarritoCotizacion />} />
+
+              <Route path="/contacto" element={<Contacto />} />
+            </Routes>
+          </main>
+
+          <PiePagina />
+        </div>
+>>>>>>> 4dc6e441d9c33a6c1ab208bb8141f3d2985d36bd
       </BrowserRouter>
     </CotizacionProvider>
   );
